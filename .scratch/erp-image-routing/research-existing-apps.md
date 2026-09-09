@@ -1,4 +1,4 @@
-# ERP 同类软件调研
+# Sanso-Chan 同类软件调研
 
 调研日期：2026-08-24
 
@@ -13,14 +13,14 @@ GitHub 上没有找到一个同时满足下面全部要求、而且可以直接�
 - GIF 可预览，双击只打开被点中的图片；
 - 轻量、纯便携。
 
-最接近的是 **Fast Media Sorter for Windows**，值得在开发 ERP 前先实际试用。最实用的零开发替代方案则是 **Everything 1.5 + void Image Viewer**。不过两者都缺少 ERP 最核心的组合：“递归缩略图网格 + 持续多选 + 多个固定目标按钮”。因此，ERP 仍然有明确的开发价值。
+最接近的是 **Fast Media Sorter for Windows**，值得在开发 Sanso-Chan 前先实际试用。最实用的零开发替代方案则是 **Everything 1.5 + void Image Viewer**。不过两者都缺少 Sanso-Chan 最核心的组合：“递归缩略图网格 + 持续多选 + 多个固定目标按钮”。因此，Sanso-Chan 仍然有明确的开发价值。
 
 ## 快速对比
 
 | 项目 | 可直接下载 | 递归图片集合 | 缩略图网格多选 | 多个固定目标 | Everything | 回收站/撤销 | 主要问题 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fast Media Sorter | 是，便携 ZIP | 主查看器支持 | 有，但网格本身只读当前层 | 10 个 | 否 | 有，最多撤销 50 次 | 最接近，但约 508 MB，且递归与批量网格没有合在一起 |
-| Everything 1.5 + void Image Viewer | 是，均便携 | 是 | Everything 中可以 | Viewer 有 Move to/Copy to 菜单 | 原生 | 不等同 ERP | 两个程序来回用，没有 ERP 式固定目标面板 |
+| Everything 1.5 + void Image Viewer | 是，均便携 | 是 | Everything 中可以 | Viewer 有 Move to/Copy to 菜单 | 原生 | 不等同 Sanso-Chan | 两个程序来回用，没有 Sanso-Chan 式固定目标面板 |
 | HotkeyImageSorter | 是，便携 EXE | 未见明确支持 | 虚拟列表可多选，不是缩略图墙 | A-Z 目标热键 | 否 | 有 | 更偏“看一张、分一张” |
 | PhotoSift | 是，但 GitHub 无 Release | 是，递归收集 | 否 | 键盘映射目标 | 否 | 删除支持，可撤销 | 老旧、一次看一张 |
 | PicView | 是 | 目录图库 | 有图库，但不以批量路由为核心 | 否 | 否 | 可删除 | 很好的查看器，不是批量分图器 |
@@ -33,21 +33,21 @@ GitHub 上没有找到一个同时满足下面全部要求、而且可以直接�
 
 项目：[SerZhyAle/FastMediaSorter_Lite](https://github.com/SerZhyAle/FastMediaSorter_Lite)；[最新 Release](https://github.com/SerZhyAle/FastMediaSorter_Lite/releases/tag/v26.8.19.0130)。
 
-它与 ERP 重合最多：
+它与 Sanso-Chan 重合最多：
 
 - README 明确提供移动、复制、重命名、删除、缩略图面板，以及数字 `1..9/0` 对应 10 个目标文件夹。
 - 64 位版基于 .NET 10，自带运行环境；支持 GIF、动态 WebP、HEIC/HEIF/AVIF。
 - `DEL` 进回收站，`U` 可撤销最近 50 次移动、复制、重命名和删除。
-- 最新版本为 `26.8.19.0130`；便携 ZIP 是 `508,395,581` 字节，约 508 MB。体积大主要因为还带了 VLC、OCR、移动端共享等 ERP 不需要的内容。[Release 列表](https://github.com/SerZhyAle/FastMediaSorter_Lite/releases)
+- 最新版本为 `26.8.19.0130`；便携 ZIP 是 `508,395,581` 字节，约 508 MB。体积大主要因为还带了 VLC、OCR、移动端共享等 Sanso-Chan 不需要的内容。[Release 列表](https://github.com/SerZhyAle/FastMediaSorter_Lite/releases)
 
 源码核对发现两个关键限制：
 
 - 主查看器确实能按设置递归读取子文件夹，见 [`Main_Form.FileScanning.vb`](https://github.com/SerZhyAle/FastMediaSorter_Lite/blob/dfce86c4de435575beafa5f3ac7e04587a96d5f2/src/Main_Form.FileScanning.vb#L446-L484)。
 - 缩略图面板却使用 `Directory.GetFiles(current_Folder_Path)`，只读当前层，见 [`Image_Panel_Form.vb`](https://github.com/SerZhyAle/FastMediaSorter_Lite/blob/dfce86c4de435575beafa5f3ac7e04587a96d5f2/src/Image_Panel_Form.vb#L571-L603)。
-- 面板普通单击会清空旧选择，只有 `Ctrl+单击` 才增减选择；它与 ERP 已确定的“普通单击直接切换选择”不同，见[选择源码](https://github.com/SerZhyAle/FastMediaSorter_Lite/blob/dfce86c4de435575beafa5f3ac7e04587a96d5f2/src/Image_Panel_Form.vb#L291-L307)。
-- 面板能批量移动、复制、删除，但最多同时保留 600 个实际缩略图控件，见[上限说明](https://github.com/SerZhyAle/FastMediaSorter_Lite/blob/dfce86c4de435575beafa5f3ac7e04587a96d5f2/src/Image_Panel_Form.vb#L28-L37)。这和 ERP 面向十万结果的虚拟网格不是同一目标。
+- 面板普通单击会清空旧选择，只有 `Ctrl+单击` 才增减选择；它与 Sanso-Chan 已确定的“普通单击直接切换选择”不同，见[选择源码](https://github.com/SerZhyAle/FastMediaSorter_Lite/blob/dfce86c4de435575beafa5f3ac7e04587a96d5f2/src/Image_Panel_Form.vb#L291-L307)。
+- 面板能批量移动、复制、删除，但最多同时保留 600 个实际缩略图控件，见[上限说明](https://github.com/SerZhyAle/FastMediaSorter_Lite/blob/dfce86c4de435575beafa5f3ac7e04587a96d5f2/src/Image_Panel_Form.vb#L28-L37)。这和 Sanso-Chan 面向十万结果的虚拟网格不是同一目标。
 
-建议：先下载便携 ZIP，用一批真实图片连续试 30 分钟。如果“逐张查看 + 数字分流”已经舒服，就可能不必开发；如果你最在乎的是“一眼扫很多张，再随手圈选一批”，它仍替代不了 ERP。
+建议：先下载便携 ZIP，用一批真实图片连续试 30 分钟。如果“逐张查看 + 数字分流”已经舒服，就可能不必开发；如果你最在乎的是“一眼扫很多张，再随手圈选一批”，它仍替代不了 Sanso-Chan。
 
 ## 2. Everything 1.5 + void Image Viewer：最轻的现成组合
 
@@ -65,7 +65,7 @@ void Image Viewer 是 Everything 作者做的轻量查看器。README 明确支�
 
 可行用法是：在 Everything 1.5 中限定文件夹和图片扩展名，使用缩略图视图完成递归浏览与多选，再交给 void Image Viewer 预览动画或使用它的移动菜单。Everything 的官方缩略图说明见 [View 文档](https://www.voidtools.com/support/everything/view/#view_thumbnails)。
 
-致命差异：这仍是两个程序拼起来；固定目标不以可见按钮常驻在缩略图旁边，选择、预览、分流不能像 ERP 一样在一个窗口内连续完成。
+致命差异：这仍是两个程序拼起来；固定目标不以可见按钮常驻在缩略图旁边，选择、预览、分流不能像 Sanso-Chan 一样在一个窗口内连续完成。
 
 ## 3. HotkeyImageSorter：键盘分图很强，但不是图片墙
 
@@ -73,7 +73,7 @@ void Image Viewer 是 Everything 作者做的轻量查看器。README 明确支�
 
 README 描述了 A-Z 自定义目标、移动撤销/重做、回收站删除、GIF/WebP/AVIF 等格式、虚拟列表以及单张预览。`v0.1.3` 提供便携 EXE，并加入类型筛选和 `Ctrl+A` 选择可见项。[v0.1.3 Release](https://github.com/Sucotasch/HotkeyImageSorter/releases/tag/v0.1.3)
 
-它适合“当前图片看清后按一个键分类”，也能做列表批量操作；但不是 Everything 式递归缩略图墙，没有 Everything 接入，也没有 ERP 的固定目标按钮区。
+它适合“当前图片看清后按一个键分类”，也能做列表批量操作；但不是 Everything 式递归缩略图墙，没有 Everything 接入，也没有 Sanso-Chan 的固定目标按钮区。
 
 ## 4. 其他候选
 
@@ -85,7 +85,7 @@ README 描述了 A-Z 自定义目标、移动撤销/重做、回收站删除、G
 
 [Ruben2776/PicView](https://github.com/Ruben2776/PicView) 是成熟、便携、格式支持广的查看器，支持动态 GIF/WebP、HEIC，并带底部图库和删除等操作；最新 Release 可直接下载。[PicView Releases](https://github.com/Ruben2776/PicView/releases)
 
-它很适合当 ERP 的“默认软件打开”对象，也可单独浏览，但主要工作仍是查看和图片处理，并不提供多个固定分流目标与 ERP 式批量路由。
+它很适合当 Sanso-Chan 的“默认软件打开”对象，也可单独浏览，但主要工作仍是查看和图片处理，并不提供多个固定分流目标与 Sanso-Chan 式批量路由。
 
 ### apicpreview
 
@@ -103,4 +103,4 @@ README 描述了 A-Z 自定义目标、移动撤销/重做、回收站删除、G
 2. **Everything 1.5 + void Image Viewer**：验证两个轻量工具拼接是否已经够用。
 3. **HotkeyImageSorter**：验证 A-Z 热键加虚拟列表是否比固定按钮更顺手。
 
-如果前两种方案都因“必须在递归缩略图墙里持续多选，再一键送往多个常用目标”而卡住，那么 ERP 的定位就不是重复造一个普通图片查看器，而是在补一个现成软件确实没有合好的工作流。这个开发理由成立。
+如果前两种方案都因“必须在递归缩略图墙里持续多选，再一键送往多个常用目标”而卡住，那么 Sanso-Chan 的定位就不是重复造一个普通图片查看器，而是在补一个现成软件确实没有合好的工作流。这个开发理由成立。

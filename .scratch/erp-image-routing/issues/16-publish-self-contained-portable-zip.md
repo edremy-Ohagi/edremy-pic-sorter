@@ -7,8 +7,8 @@
 **Status:** ready-for-agent
 
 - [ ] 生成包含 .NET 10 所需运行时的 `win-x64` 自包含便携文件夹及对应 ZIP。
-- [ ] 在未预装兼容 .NET Desktop Runtime 的干净支持系统上，解压后可以直接启动 ERP。
-- [ ] 首发产物不是单文件 EXE，也不包含 ERP 安装器、Everything 安装包或 HEIC/HEIF 解码组件。
+- [ ] 在未预装兼容 .NET Desktop Runtime 的干净支持系统上，解压后可以直接启动 Sanso-Chan。
+- [ ] 首发产物不是单文件 EXE，也不包含 Sanso-Chan 安装器、Everything 安装包或 HEIC/HEIF 解码组件。
 - [ ] 发布内容不包含会覆盖既有便携数据的默认数据文件；把新版程序覆盖到旧版目录后保留设置、目标文件夹、操作记录和日志。
 - [ ] 程序目录不可写时仍按产品规则明确拒绝继续，而不是把数据改存到系统目录。
 - [ ] 发布包启动后不执行自动更新或后台版本检查。

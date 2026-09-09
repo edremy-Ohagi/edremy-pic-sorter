@@ -1,6 +1,6 @@
 # 15 — 验证 Windows 10、Windows 11 与高 DPI
 
-**What to build:** 在 ERP 承诺支持的 Windows 版本和常见显示缩放下完成真实验收，解决只在开发机或 Windows 11 上正常工作的兼容问题。
+**What to build:** 在 Sanso-Chan 承诺支持的 Windows 版本和常见显示缩放下完成真实验收，解决只在开发机或 Windows 11 上正常工作的兼容问题。
 
 **Blocked by:** 11 — 使进行中的文件操作可恢复；13 — 保持便携数据、日志和升级安全；14 — 达到 Everything 对照性能目标
 

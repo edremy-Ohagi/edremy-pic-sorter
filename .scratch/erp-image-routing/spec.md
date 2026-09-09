@@ -1,4 +1,4 @@
-# ERP 图片路由规格
+# Sanso-Chan 图片路由规格
 
 Status: ready-for-agent
 
@@ -8,109 +8,109 @@ Status: ready-for-agent
 
 用户需要的是一个轻量、纯便携、只专注“路由图片”的 Windows 工具：快速取得 Everything 已有的索引结果，在一个虚拟化缩略图网格中持续多选，把图片送到多个常用目标文件夹或一次性的临时目标，并以安全、可恢复的方式移动或移入回收站。同时，快速预览必须与批量选择相互独立，尤其不能因为双击一张图片而打开或解码所有选中的图片。
 
-ERP 的名字展开为“Edremy is Routing Pictures”。这里的 ERP 不是企业资源计划系统，而是对产品核心动作“路由图片”的幽默命名。
+项目正式名称为 Sanso-Chan，产品核心用途是“路由图片”。
 
 ## Solution
 
-ERP 是一款供个人使用的 Windows 图片整理工具。用户选择一个源文件夹后，ERP 通过 Everything IPC 查询该文件夹及全部子文件夹中的图片，并在可调大小的虚拟化缩略图网格中显示当前列表。用户可以用普通单击持续切换选择、范围选择、拖框和全选等方式组成一批选中的图片，同时始终保留一张独立的当前图片用于预览或默认软件打开。
+Sanso-Chan 是一款供个人使用的 Windows 图片整理工具。用户选择一个源文件夹后，Sanso-Chan 通过 Everything IPC 查询该文件夹及全部子文件夹中的图片，并在可调大小的虚拟化缩略图网格中显示当前列表。用户可以用普通单击持续切换选择、范围选择、拖框和全选等方式组成一批选中的图片，同时始终保留一张独立的当前图片用于预览或默认软件打开。
 
 用户可以保存多个全局共用的目标文件夹，为其中最多九个目标绑定数字快捷键，并把目标按钮区域放在窗口底部或右侧。选中的图片可以批量移动到任一保存目标，也可以通过“移到其他文件夹……”临时选择一个不保存的目标。快速预览中则只处理当前图片，方便逐张查看 GIF、缩放、平移和快速分类。
 
-ERP 只依赖 Everything 提供索引，不维护第二套文件索引。它可以查找并在需要时启动 Everything，也允许用户配置 Everything 可执行文件的位置。文件移动、同名冲突、回收站删除、部分失败、关闭期间的进行中操作以及异常退出后的核对都采用不覆盖用户文件、不降级为永久删除的安全策略。
+Sanso-Chan 只依赖 Everything 提供索引，不维护第二套文件索引。它可以查找并在需要时启动 Everything，也允许用户配置 Everything 可执行文件的位置。文件移动、同名冲突、回收站删除、部分失败、关闭期间的进行中操作以及异常退出后的核对都采用不覆盖用户文件、不降级为永久删除的安全策略。
 
-首个正式版本使用 .NET 10 与 WPF，支持 Windows 10 Pro 22H2 x64 和 Windows 11 x64，以自包含的便携文件夹及 ZIP 发布。ERP 不安装自身、不写注册表或用户的应用数据目录、不自动联网更新，也不捆绑 Everything 或额外的 HEIC/HEIF 解码组件。
+首个正式版本使用 .NET 10 与 WPF，支持 Windows 10 Pro 22H2 x64 和 Windows 11 x64，以自包含的便携文件夹及 ZIP 发布。Sanso-Chan 不安装自身、不写注册表或用户的应用数据目录、不自动联网更新，也不捆绑 Everything 或额外的 HEIC/HEIF 解码组件。
 
 ## User Stories
 
-1. As an ERP 用户, I want 解压便携 ZIP 后直接启动 ERP, so that 我无需安装程序或预装 .NET Desktop Runtime。
-2. As an ERP 用户, I want 把 ERP 和它的数据整体放在自己选择的可写目录中, so that 我可以直接复制、备份或迁移应用。
-3. As an ERP 用户, I want 选择一个源文件夹, so that 我可以整理其中及其所有子文件夹里的图片。
-4. As an ERP 用户, I want 把文件夹拖入 ERP 来切换源文件夹, so that 我可以快速开始新的整理任务。
-5. As an ERP 用户, I want 从最近使用和收藏列表重新打开源文件夹, so that 我可以减少重复选择。
-6. As an ERP 用户, I want 重启后恢复上次源文件夹, so that 我可以继续上次的工作位置。
-7. As an ERP 用户, I want 第二次启动 ERP 时唤醒现有窗口, so that 两个实例不会同时操作文件。
-8. As an ERP 用户, I want 携带路径的第二次启动请求切换现有窗口的源文件夹, so that 我可以从外部快速打开指定位置。
-9. As an ERP 用户, I want 复用 Everything 已有索引, so that 我可以快速取得递归图片列表。
-10. As an ERP 用户, I want ERP 在 Everything 尚未运行时自动查找并启动它, so that 我不用反复手动准备。
-11. As an ERP 用户, I want 在设置中指定 Everything 可执行文件, so that 我可以使用便携版或非标准安装位置。
-12. As an ERP 用户, I want Everything 无法连接时看到清楚的原因和重新选择入口, so that 我可以自行修正配置。
-13. As an ERP 用户, I want 在顶部看到当前源文件夹路径, so that 我始终知道当前列表来自哪里。
-14. As an ERP 用户, I want 使用 Everything 高级查询语法过滤图片, so that 我可以灵活缩小当前列表。
-15. As an ERP 用户, I want 搜索始终受源文件夹、图片类型和目标排除规则限制, so that 搜索不会越过当前工作范围。
-16. As an ERP 用户, I want 看到常见静态图片、WebP、GIF、TIFF 和 HEIC/HEIF, so that 我可以整理常用图片格式。
-17. As an ERP 用户, I want 系统无法解码 HEIC/HEIF 时仍能看到并操作该文件, so that 显示能力不会阻止文件归类。
-18. As an ERP 用户, I want 无法解码的图片显示占位图和明确说明, so that 我能区分文件不存在与当前无法显示。
-19. As an ERP 用户, I want 在一个缩略图网格中浏览整个当前列表, so that 我可以同时比较多张图片。
-20. As an ERP 用户, I want 调整缩略图大小, so that 我可以在内容清晰度和浏览密度之间切换。
-21. As an ERP 用户, I want 悬停时看到完整路径、尺寸、大小和修改时间, so that 我不用打开详情页就能判断文件。
-22. As an ERP 用户, I want 按修改时间、文件名、完整路径或文件大小排序, so that 列表顺序能适应不同任务。
-23. As an ERP 用户, I want 十万级当前列表仍可滚动、选择和操作, so that 我能整理很大的图片目录。
-24. As an ERP 用户, I want ERP 只加载可见区域附近的缩略图, so that 大列表不会耗尽内存。
-25. As an ERP 用户, I want ERP 复用 Windows 共享缩略图缓存, so that 已生成的缩略图能够更快显示。
-26. As an ERP 用户, I want 普通单击即可切换一张图片是否选中, so that 我不必一直按住 Ctrl。
-27. As an ERP 用户, I want 单击同时把图片设为当前图片, so that 预览目标符合我刚刚点击的位置。
-28. As an ERP 用户, I want 用 Shift 加单击选择连续范围, so that 我可以快速选中相邻图片。
-29. As an ERP 用户, I want 用鼠标拖框选择多张图片, so that 我可以按视觉区域批量挑选。
-30. As an ERP 用户, I want Ctrl+A 只选择当前结果, so that 全选不会越过当前筛选范围。
-31. As an ERP 用户, I want Esc 取消全部选择, so that 我可以快速重新开始挑选。
-32. As an ERP 用户, I want 排序和自动刷新后保留仍存在的选择, so that 背景变化不会破坏我的工作。
-33. As an ERP 用户, I want 搜索或源文件夹改变时清除选择并收到短提示, so that 隐藏的旧选择不会被误操作。
-34. As an ERP 用户, I want 当前图片与选中的图片保持独立, so that 单张预览和批量操作不会混淆。
-35. As an ERP 用户, I want 按 Space 快速预览当前图片, so that 我可以不启动外部软件就看清图片。
-36. As an ERP 用户, I want GIF 只在快速预览中播放, so that 网格保持轻量而我仍能检查动画。
-37. As an ERP 用户, I want 快速预览始终只解码当前图片, so that 大量多选不会撑爆内存。
-38. As an ERP 用户, I want 预览支持适应窗口、滚轮缩放和放大后拖拽平移, so that 我可以查看整图和局部细节。
-39. As an ERP 用户, I want 用左右方向键按当前排序浏览图片, so that 我可以连续预览且不改变已有多选。
-40. As an ERP 用户, I want 双击只用默认软件打开鼠标指向的那一张图片, so that 其他选中的图片不会一起打开。
-41. As an ERP 用户, I want Enter 只打开当前图片, so that 键盘打开行为也是明确的单张操作。
-42. As an ERP 用户, I want 保存多个目标文件夹并自定义名称、路径和顺序, so that 常用分类位置始终一键可达。
-43. As an ERP 用户, I want 所有源文件夹共用同一份目标文件夹列表, so that 切换来源后不用重复配置。
-44. As an ERP 用户, I want 保存超过九个目标文件夹, so that 分类数量不受数字键限制。
-45. As an ERP 用户, I want 为最多九个目标分别绑定唯一的 1–9 数字键, so that 我可以高速键盘分流。
-46. As an ERP 用户, I want 调整按钮顺序时保留原数字绑定, so that 我的肌肉记忆不会被改变。
-47. As an ERP 用户, I want 把目标按钮放在窗口底部或右侧, so that 布局可以适应屏幕和习惯。
-48. As an ERP 用户, I want 通过“移到其他文件夹……”选择一次性目标, so that 偶尔使用的位置不会污染保存列表。
-49. As an ERP 用户, I want 不可访问的目标显示禁用状态, so that ERP 不会擅自创建目录或送错文件。
-50. As an ERP 用户, I want 源文件夹内的目标及其子文件夹被当前列表排除, so that 已归类图片不会再次出现。
-51. As an ERP 用户, I want 网格中的目标按钮或数字键移动全部选中的图片, so that 我可以一次归类一批图片。
-52. As an ERP 用户, I want 快速预览中的目标动作只移动当前图片并显示下一张, so that 我可以连续逐张分流。
-53. As an ERP 用户, I want 移动后的图片直接进入目标根目录, so that 分类结果不保留原来的多层结构。
-54. As an ERP 用户, I want 目标存在同名文件时自动添加序号且绝不覆盖, so that 批量移动无需逐项确认也不会丢文件。
-55. As an ERP 用户, I want 成功移动的图片立即从当前列表消失, so that 界面无需等待 Everything 刷新。
-56. As an ERP 用户, I want 批量操作部分失败时保留失败项选择并显示摘要, so that 我可以继续处理问题文件。
-57. As an ERP 用户, I want 跨磁盘移动确认复制成功后才移除源文件, so that 中途失败不会造成文件丢失。
-58. As an ERP 用户, I want 最近一次移动提供十秒提示和单步撤销, so that 我可以快速纠正误分类。
-59. As an ERP 用户, I want 撤销遇到原位置同名文件时拒绝覆盖并继续其他项目, so that 一处冲突不会破坏整批恢复。
-60. As an ERP 用户, I want Delete 永远只把图片移入 Windows 回收站, so that ERP 不会永久删除文件。
-61. As an ERP 用户, I want “删除是否二次提醒”默认开启且可以关闭, so that 我可以自行平衡安全与速度。
-62. As an ERP 用户, I want 网格 Delete 只处理选中的图片, so that 删除范围与批量选择一致。
-63. As an ERP 用户, I want 快速预览 Delete 只处理当前图片且不二次确认, so that 逐张清理保持流畅。
-64. As an ERP 用户, I want 无法使用回收站时拒绝删除, so that ERP 不会危险地降级为永久删除。
-65. As an ERP 用户, I want 操作中关闭 ERP 时选择继续等待或取消剩余项目后退出, so that 我能安全控制退出时机。
-66. As an ERP 用户, I want 异常退出后核对已完成、未完成和状态不确定的项目, so that 我能理解真实文件状态并主动重试。
-67. As an ERP 用户, I want 外部程序改变图片后当前列表自动刷新, so that 界面能够跟上磁盘变化。
-68. As an ERP 用户, I want 按 F5 手动刷新, so that 自动刷新异常时仍有简单兜底。
-69. As an ERP 用户, I want 重启后恢复排序、缩略图大小、目标布局和目标文件夹, so that 我不必每次重设工作环境。
-70. As an ERP 用户, I want 重启后不恢复搜索、当前图片和选中的图片, so that 旧的临时状态不会造成误操作。
-71. As an ERP 用户, I want ERP 不收集遥测且不自动上传日志, so that 我的图片整理活动保持私密。
-72. As an ERP 用户, I want 本地日志有数量和总大小上限, so that 便携目录不会持续膨胀。
-73. As an ERP 用户, I want 默认不联网检查更新, so that 便携应用不会产生意外网络活动。
-74. As an ERP 用户, I want 覆盖程序文件升级时保留现有数据, so that 更新不需要安装器也不会丢失设置。
-75. As an ERP 用户, I want Windows 10 Pro 22H2 x64 和 Windows 11 x64 都能运行 ERP, so that 当前机器不用升级系统。
-76. As an ERP 用户, I want 常见 DPI 缩放下主要操作不被截断, so that 高分屏上的功能保持可用。
-77. As an ERP 用户, I want 查询和首屏体验接近 Everything 并允许适度开销, so that 图片整理能力不会明显牺牲速度。
-78. As an ERP 用户, I want 使用清楚朴素的 Windows 界面, so that 性能成本优先用于列表、缩略图和文件操作。
+1. As an Sanso-Chan 用户, I want 解压便携 ZIP 后直接启动 Sanso-Chan, so that 我无需安装程序或预装 .NET Desktop Runtime。
+2. As an Sanso-Chan 用户, I want 把 Sanso-Chan 和它的数据整体放在自己选择的可写目录中, so that 我可以直接复制、备份或迁移应用。
+3. As an Sanso-Chan 用户, I want 选择一个源文件夹, so that 我可以整理其中及其所有子文件夹里的图片。
+4. As an Sanso-Chan 用户, I want 把文件夹拖入 Sanso-Chan 来切换源文件夹, so that 我可以快速开始新的整理任务。
+5. As an Sanso-Chan 用户, I want 从最近使用和收藏列表重新打开源文件夹, so that 我可以减少重复选择。
+6. As an Sanso-Chan 用户, I want 重启后恢复上次源文件夹, so that 我可以继续上次的工作位置。
+7. As an Sanso-Chan 用户, I want 第二次启动 Sanso-Chan 时唤醒现有窗口, so that 两个实例不会同时操作文件。
+8. As an Sanso-Chan 用户, I want 携带路径的第二次启动请求切换现有窗口的源文件夹, so that 我可以从外部快速打开指定位置。
+9. As an Sanso-Chan 用户, I want 复用 Everything 已有索引, so that 我可以快速取得递归图片列表。
+10. As an Sanso-Chan 用户, I want Sanso-Chan 在 Everything 尚未运行时自动查找并启动它, so that 我不用反复手动准备。
+11. As an Sanso-Chan 用户, I want 在设置中指定 Everything 可执行文件, so that 我可以使用便携版或非标准安装位置。
+12. As an Sanso-Chan 用户, I want Everything 无法连接时看到清楚的原因和重新选择入口, so that 我可以自行修正配置。
+13. As an Sanso-Chan 用户, I want 在顶部看到当前源文件夹路径, so that 我始终知道当前列表来自哪里。
+14. As an Sanso-Chan 用户, I want 使用 Everything 高级查询语法过滤图片, so that 我可以灵活缩小当前列表。
+15. As an Sanso-Chan 用户, I want 搜索始终受源文件夹、图片类型和目标排除规则限制, so that 搜索不会越过当前工作范围。
+16. As an Sanso-Chan 用户, I want 看到常见静态图片、WebP、GIF、TIFF 和 HEIC/HEIF, so that 我可以整理常用图片格式。
+17. As an Sanso-Chan 用户, I want 系统无法解码 HEIC/HEIF 时仍能看到并操作该文件, so that 显示能力不会阻止文件归类。
+18. As an Sanso-Chan 用户, I want 无法解码的图片显示占位图和明确说明, so that 我能区分文件不存在与当前无法显示。
+19. As an Sanso-Chan 用户, I want 在一个缩略图网格中浏览整个当前列表, so that 我可以同时比较多张图片。
+20. As an Sanso-Chan 用户, I want 调整缩略图大小, so that 我可以在内容清晰度和浏览密度之间切换。
+21. As an Sanso-Chan 用户, I want 悬停时看到完整路径、尺寸、大小和修改时间, so that 我不用打开详情页就能判断文件。
+22. As an Sanso-Chan 用户, I want 按修改时间、文件名、完整路径或文件大小排序, so that 列表顺序能适应不同任务。
+23. As an Sanso-Chan 用户, I want 十万级当前列表仍可滚动、选择和操作, so that 我能整理很大的图片目录。
+24. As an Sanso-Chan 用户, I want Sanso-Chan 只加载可见区域附近的缩略图, so that 大列表不会耗尽内存。
+25. As an Sanso-Chan 用户, I want Sanso-Chan 复用 Windows 共享缩略图缓存, so that 已生成的缩略图能够更快显示。
+26. As an Sanso-Chan 用户, I want 普通单击即可切换一张图片是否选中, so that 我不必一直按住 Ctrl。
+27. As an Sanso-Chan 用户, I want 单击同时把图片设为当前图片, so that 预览目标符合我刚刚点击的位置。
+28. As an Sanso-Chan 用户, I want 用 Shift 加单击选择连续范围, so that 我可以快速选中相邻图片。
+29. As an Sanso-Chan 用户, I want 用鼠标拖框选择多张图片, so that 我可以按视觉区域批量挑选。
+30. As an Sanso-Chan 用户, I want Ctrl+A 只选择当前结果, so that 全选不会越过当前筛选范围。
+31. As an Sanso-Chan 用户, I want Esc 取消全部选择, so that 我可以快速重新开始挑选。
+32. As an Sanso-Chan 用户, I want 排序和自动刷新后保留仍存在的选择, so that 背景变化不会破坏我的工作。
+33. As an Sanso-Chan 用户, I want 搜索或源文件夹改变时清除选择并收到短提示, so that 隐藏的旧选择不会被误操作。
+34. As an Sanso-Chan 用户, I want 当前图片与选中的图片保持独立, so that 单张预览和批量操作不会混淆。
+35. As an Sanso-Chan 用户, I want 按 Space 快速预览当前图片, so that 我可以不启动外部软件就看清图片。
+36. As an Sanso-Chan 用户, I want GIF 只在快速预览中播放, so that 网格保持轻量而我仍能检查动画。
+37. As an Sanso-Chan 用户, I want 快速预览始终只解码当前图片, so that 大量多选不会撑爆内存。
+38. As an Sanso-Chan 用户, I want 预览支持适应窗口、滚轮缩放和放大后拖拽平移, so that 我可以查看整图和局部细节。
+39. As an Sanso-Chan 用户, I want 用左右方向键按当前排序浏览图片, so that 我可以连续预览且不改变已有多选。
+40. As an Sanso-Chan 用户, I want 双击只用默认软件打开鼠标指向的那一张图片, so that 其他选中的图片不会一起打开。
+41. As an Sanso-Chan 用户, I want Enter 只打开当前图片, so that 键盘打开行为也是明确的单张操作。
+42. As an Sanso-Chan 用户, I want 保存多个目标文件夹并自定义名称、路径和顺序, so that 常用分类位置始终一键可达。
+43. As an Sanso-Chan 用户, I want 所有源文件夹共用同一份目标文件夹列表, so that 切换来源后不用重复配置。
+44. As an Sanso-Chan 用户, I want 保存超过九个目标文件夹, so that 分类数量不受数字键限制。
+45. As an Sanso-Chan 用户, I want 为最多九个目标分别绑定唯一的 1–9 数字键, so that 我可以高速键盘分流。
+46. As an Sanso-Chan 用户, I want 调整按钮顺序时保留原数字绑定, so that 我的肌肉记忆不会被改变。
+47. As an Sanso-Chan 用户, I want 把目标按钮放在窗口底部或右侧, so that 布局可以适应屏幕和习惯。
+48. As an Sanso-Chan 用户, I want 通过“移到其他文件夹……”选择一次性目标, so that 偶尔使用的位置不会污染保存列表。
+49. As an Sanso-Chan 用户, I want 不可访问的目标显示禁用状态, so that Sanso-Chan 不会擅自创建目录或送错文件。
+50. As an Sanso-Chan 用户, I want 源文件夹内的目标及其子文件夹被当前列表排除, so that 已归类图片不会再次出现。
+51. As an Sanso-Chan 用户, I want 网格中的目标按钮或数字键移动全部选中的图片, so that 我可以一次归类一批图片。
+52. As an Sanso-Chan 用户, I want 快速预览中的目标动作只移动当前图片并显示下一张, so that 我可以连续逐张分流。
+53. As an Sanso-Chan 用户, I want 移动后的图片直接进入目标根目录, so that 分类结果不保留原来的多层结构。
+54. As an Sanso-Chan 用户, I want 目标存在同名文件时自动添加序号且绝不覆盖, so that 批量移动无需逐项确认也不会丢文件。
+55. As an Sanso-Chan 用户, I want 成功移动的图片立即从当前列表消失, so that 界面无需等待 Everything 刷新。
+56. As an Sanso-Chan 用户, I want 批量操作部分失败时保留失败项选择并显示摘要, so that 我可以继续处理问题文件。
+57. As an Sanso-Chan 用户, I want 跨磁盘移动确认复制成功后才移除源文件, so that 中途失败不会造成文件丢失。
+58. As an Sanso-Chan 用户, I want 最近一次移动提供十秒提示和单步撤销, so that 我可以快速纠正误分类。
+59. As an Sanso-Chan 用户, I want 撤销遇到原位置同名文件时拒绝覆盖并继续其他项目, so that 一处冲突不会破坏整批恢复。
+60. As an Sanso-Chan 用户, I want Delete 永远只把图片移入 Windows 回收站, so that Sanso-Chan 不会永久删除文件。
+61. As an Sanso-Chan 用户, I want “删除是否二次提醒”默认开启且可以关闭, so that 我可以自行平衡安全与速度。
+62. As an Sanso-Chan 用户, I want 网格 Delete 只处理选中的图片, so that 删除范围与批量选择一致。
+63. As an Sanso-Chan 用户, I want 快速预览 Delete 只处理当前图片且不二次确认, so that 逐张清理保持流畅。
+64. As an Sanso-Chan 用户, I want 无法使用回收站时拒绝删除, so that Sanso-Chan 不会危险地降级为永久删除。
+65. As an Sanso-Chan 用户, I want 操作中关闭 Sanso-Chan 时选择继续等待或取消剩余项目后退出, so that 我能安全控制退出时机。
+66. As an Sanso-Chan 用户, I want 异常退出后核对已完成、未完成和状态不确定的项目, so that 我能理解真实文件状态并主动重试。
+67. As an Sanso-Chan 用户, I want 外部程序改变图片后当前列表自动刷新, so that 界面能够跟上磁盘变化。
+68. As an Sanso-Chan 用户, I want 按 F5 手动刷新, so that 自动刷新异常时仍有简单兜底。
+69. As an Sanso-Chan 用户, I want 重启后恢复排序、缩略图大小、目标布局和目标文件夹, so that 我不必每次重设工作环境。
+70. As an Sanso-Chan 用户, I want 重启后不恢复搜索、当前图片和选中的图片, so that 旧的临时状态不会造成误操作。
+71. As an Sanso-Chan 用户, I want Sanso-Chan 不收集遥测且不自动上传日志, so that 我的图片整理活动保持私密。
+72. As an Sanso-Chan 用户, I want 本地日志有数量和总大小上限, so that 便携目录不会持续膨胀。
+73. As an Sanso-Chan 用户, I want 默认不联网检查更新, so that 便携应用不会产生意外网络活动。
+74. As an Sanso-Chan 用户, I want 覆盖程序文件升级时保留现有数据, so that 更新不需要安装器也不会丢失设置。
+75. As an Sanso-Chan 用户, I want Windows 10 Pro 22H2 x64 和 Windows 11 x64 都能运行 Sanso-Chan, so that 当前机器不用升级系统。
+76. As an Sanso-Chan 用户, I want 常见 DPI 缩放下主要操作不被截断, so that 高分屏上的功能保持可用。
+77. As an Sanso-Chan 用户, I want 查询和首屏体验接近 Everything 并允许适度开销, so that 图片整理能力不会明显牺牲速度。
+78. As an Sanso-Chan 用户, I want 使用清楚朴素的 Windows 界面, so that 性能成本优先用于列表、缩略图和文件操作。
 
 ## Implementation Decisions
 
 ### 产品边界
 
 - 首版仅供单个用户在 Windows 上使用，不考虑跨平台、多人协作或独立维护文件索引。
-- 首版必须支持 Windows 10 Pro 22H2 x64（Build 19045），并支持 Windows 11 x64；不能把升级到 Windows 11 作为使用 ERP 的前置条件。
+- 首版必须支持 Windows 10 Pro 22H2 x64（Build 19045），并支持 Windows 11 x64；不能把升级到 Windows 11 作为使用 Sanso-Chan 的前置条件。
 - 一次只打开一个源文件夹，并显示其中及其子文件夹内的图片。
 - 可以保存最近使用和收藏的源文件夹。
-- ERP 只允许一个实例运行。再次启动时唤醒现有窗口；若新启动携带源文件夹路径，则由现有窗口切换源文件夹。
-- ERP 的定位是轻量、快速的文件分拣工具。首版只处理图片；远期可以扩展为通用文件快速分拣器，但不发展成带视频播放、OCR、图片编辑或插件生态的媒体管理套件。
+- Sanso-Chan 只允许一个实例运行。再次启动时唤醒现有窗口；若新启动携带源文件夹路径，则由现有窗口切换源文件夹。
+- Sanso-Chan 的定位是轻量、快速的文件分拣工具。首版只处理图片；远期可以扩展为通用文件快速分拣器，但不发展成带视频播放、OCR、图片编辑或插件生态的媒体管理套件。
 
 ### Everything 集成
 
@@ -119,14 +119,14 @@ ERP 只依赖 Everything 提供索引，不维护第二套文件索引。它可�
 - 启动时先探测 IPC；未连接时依次尝试已保存路径、注册表安装位置和标准安装目录。
 - 找到客户端后使用 `Everything.exe -startup` 在后台启动，并等待 IPC 就绪。
 - 自动查找或启动失败时，提示用户重新选择 `Everything.exe`。
-- ERP 不下载、安装或捆绑 Everything。
+- Sanso-Chan 不下载、安装或捆绑 Everything。
 
 ### 图片范围
 
 - 首版支持 `jpg`、`jpeg`、`png`、`webp`、`gif`、`bmp`、`tif`、`tiff`、`heic` 和 `heif`。
 - 首版不支持相机 RAW、PSD 或 SVG。
 - GIF 在网格中显示静态封面，只在快速预览中播放动画。
-- ERP 不捆绑 HEIC/HEIF 读取组件。Windows 无法读取某个 HEIC/HEIF 文件时，ERP 仍将它列出，并允许选择、移动、移入回收站或调用默认软件打开；缩略图使用占位图，快速预览明确提示当前系统无法显示该图片。
+- Sanso-Chan 不捆绑 HEIC/HEIF 读取组件。Windows 无法读取某个 HEIC/HEIF 文件时，Sanso-Chan 仍将它列出，并允许选择、移动、移入回收站或调用默认软件打开；缩略图使用占位图，快速预览明确提示当前系统无法显示该图片。
 - 若目标文件夹位于源文件夹内部，当前列表会排除这个目标文件夹及其子文件夹。
 
 ### 源文件夹与筛选
@@ -147,11 +147,11 @@ ERP 只依赖 Everything 提供索引，不维护第二套文件索引。它可�
 
 ### 缩略图获取与缓存
 
-- ERP 使用 Windows 的共享缩略图缓存，不建立自己的磁盘缩略图数据库。
+- Sanso-Chan 使用 Windows 的共享缩略图缓存，不建立自己的磁盘缩略图数据库。
 - 可见区域先以仅查缓存方式快速请求缩略图；未命中项再由低优先级后台任务提取。
 - 只预取可见区域前后的有限项目，离开缓冲范围的未完成任务可以取消。
-- ERP 只维护有明确上限的进程内缩略图缓存，退出后释放。
-- Windows 可能因 ERP 的请求更新系统全局缩略图缓存；该缓存由操作系统管理，不属于 ERP 的便携配置或持久数据。
+- Sanso-Chan 只维护有明确上限的进程内缩略图缓存，退出后释放。
+- Windows 可能因 Sanso-Chan 的请求更新系统全局缩略图缓存；该缓存由操作系统管理，不属于 Sanso-Chan 的便携配置或持久数据。
 
 ### 视觉与显示
 
@@ -185,9 +185,9 @@ ERP 只依赖 Everything 提供索引，不维护第二套文件索引。它可�
 - 目标文件夹数量可以超过 9 个，按钮区域在空间不足时滚动；最多 9 个目标可以分别绑定唯一的数字键 `1-9`，未绑定数字的目标仍可点击使用。调整按钮顺序不会自动改变数字绑定。
 - 选中图片后，目标文件夹显示为移动按钮。另有“移到其他文件夹…”按钮，用于偶尔使用且不保存的文件夹。
 - 用户可以把移动按钮放在窗口底部或右侧。
-- 数字快捷键 `1-9` 只在 ERP 窗口内生效，不是系统全局快捷键。
+- 数字快捷键 `1-9` 只在 Sanso-Chan 窗口内生效，不是系统全局快捷键。
 - 如果目标文件夹是源文件夹的子文件夹，当前列表会排除它及其子文件夹。如果目标文件夹就是当前源文件夹，只禁用对应移动按钮，不隐藏当前列表。
-- 保存的目标文件夹被外部删除、改名或暂时无法访问时，对应按钮标记为不可用并禁止移动；用户可以重新选择路径或删除该目标，ERP 不自动重新创建原路径。
+- 保存的目标文件夹被外部删除、改名或暂时无法访问时，对应按钮标记为不可用并禁止移动；用户可以重新选择路径或删除该目标，Sanso-Chan 不自动重新创建原路径。
 
 ### 文件操作
 
@@ -195,8 +195,8 @@ ERP 只依赖 Everything 提供索引，不维护第二套文件索引。它可�
 - 移动只处理图片文件；来自不同子文件夹的图片全部直接进入目标文件夹根部，不保留原目录层级。
 - 目标中出现同名文件时绝不覆盖，也不逐个弹窗；自动添加序号改名，并在完成摘要中报告改名数量。
 - 移动成功后立即从当前网格移除对应项，不等待 Everything 更新索引。
-- 最近一次移动提供 10 秒提示条和应用内单步撤销；ERP 记录每个文件移动前后的实际路径。
-- 撤销移动时，如果原路径已经存在同名文件，ERP 绝不覆盖或自动改名；该图片留在移动后的目标位置并记为撤销失败，其他没有冲突的图片继续撤销，完成后显示冲突文件清单。
+- 最近一次移动提供 10 秒提示条和应用内单步撤销；Sanso-Chan 记录每个文件移动前后的实际路径。
+- 撤销移动时，如果原路径已经存在同名文件，Sanso-Chan 绝不覆盖或自动改名；该图片留在移动后的目标位置并记为撤销失败，其他没有冲突的图片继续撤销，完成后显示冲突文件清单。
 - 删除始终表示移入 Windows 回收站，不提供永久删除。
 - 网格中按 `Delete` 只处理选中的图片。设置项“删除是否二次提醒”默认开启；开启时删除前显示图片数量并要求确认，关闭时直接移入回收站。这个设置不影响快速预览中的单张删除。
 - 某个位置不支持回收站时拒绝删除，不降级为永久删除。删除后可打开回收站，但不承诺应用内自动恢复。
@@ -209,14 +209,14 @@ ERP 只依赖 Everything 提供索引，不维护第二套文件索引。它可�
 
 - 批量操作开始前，在便携数据区的操作记录中创建进行中状态。
 - 通过 Windows 文件操作的逐项完成通知记录每个文件的实际结果、目标路径和冲突改名结果。
-- 移动或删除尚未完成时，用户关闭 ERP 不会直接结束进程；界面提供“继续等待”和“取消剩余项目后退出”。取消只停止尚未开始的项目，当前正在处理的单个文件安全结束后再退出，已经完成的项目不自动回滚，并完整记录实际结果。
-- ERP 异常退出后，下次启动核对记录中的源路径和目标路径，并将项目分为已完成、未完成和状态不确定。
-- 用户可以主动重试未完成项；ERP 不自动恢复或回滚已完成项，避免覆盖崩溃期间发生的外部文件变化。
+- 移动或删除尚未完成时，用户关闭 Sanso-Chan 不会直接结束进程；界面提供“继续等待”和“取消剩余项目后退出”。取消只停止尚未开始的项目，当前正在处理的单个文件安全结束后再退出，已经完成的项目不自动回滚，并完整记录实际结果。
+- Sanso-Chan 异常退出后，下次启动核对记录中的源路径和目标路径，并将项目分为已完成、未完成和状态不确定。
+- 用户可以主动重试未完成项；Sanso-Chan 不自动恢复或回滚已完成项，避免覆盖崩溃期间发生的外部文件变化。
 - 正常完成后清理进行中记录，只保留最近一次移动所需的单步撤销信息。
 
 ### 自动刷新
 
-- ERP 自己完成移动或删除后立即更新界面。
+- Sanso-Chan 自己完成移动或删除后立即更新界面。
 - 其他程序新增、删除或移动图片时，在短暂防抖后自动重新查询 Everything。
 - 自动刷新保留仍存在的选择和当前图片；新图片按当前排序插入，已不存在的图片移除。
 - `F5` 提供手动刷新兜底。
@@ -229,40 +229,40 @@ ERP 只依赖 Everything 提供索引，不维护第二套文件索引。它可�
 
 ### 日志与隐私
 
-- ERP 不收集使用遥测，不联网发送日志或崩溃信息，也不实现自动上传。
+- Sanso-Chan 不收集使用遥测，不联网发送日志或崩溃信息，也不实现自动上传。
 - 运行日志仅在便携数据区内轮转保存，必须设置文件数量和总大小上限。
 - 设置页提供“打开日志目录”和“复制诊断信息”，只有用户主动操作时才导出诊断内容。
 
 ### 技术与发布
 
 - 使用 C#、.NET 10 LTS 和 WPF 构建。
-- Windows 10 Pro 22H2 虽不在微软当前的 .NET 10 常规支持矩阵内，仍由 ERP 项目作为实测支持平台；发布不能只依赖框架厂商的支持声明。
+- Windows 10 Pro 22H2 虽不在微软当前的 .NET 10 常规支持矩阵内，仍由 Sanso-Chan 项目作为实测支持平台；发布不能只依赖框架厂商的支持声明。
 - 不使用缺少 Windows 10 兼容后备的 Windows 11 专属 API。
 - 每次正式发布前，必须在 Windows 10 Pro 22H2 x64 的干净环境验证启动、Everything IPC、缩略图显示、GIF 预览、移动和回收站删除。
 - 首发产物为 `win-x64` 自包含便携文件夹及 ZIP，不要求目标机器预装 .NET 10 Desktop Runtime，也不首发单文件 EXE。
-- ERP 是纯便携应用：设置、日志和其他持久数据位于程序目录内统一的便携数据区，不写注册表或用户的应用数据目录。
+- Sanso-Chan 是纯便携应用：设置、日志和其他持久数据位于程序目录内统一的便携数据区，不写注册表或用户的应用数据目录。
 - 程序目录不可写时明确报错，不静默改用系统目录。
 - 后续可以追加依赖预装 .NET 10 Desktop Runtime 的小体积发布版本，作为自包含便携版之外的可选产物。
 
 ### 更新分发
 
 - 首版不实现自动更新，也不在后台联网检查版本。
-- 新版本以新的便携 ZIP 发布；用户关闭 ERP 后，将新版程序文件覆盖到现有程序目录。
+- 新版本以新的便携 ZIP 发布；用户关闭 Sanso-Chan 后，将新版程序文件覆盖到现有程序目录。
 - 发布包不得包含会覆盖现有便携数据的文件，升级必须保留用户设置、目标文件夹、操作记录和日志。
-- 设置格式需要升级时，ERP 必须先在便携数据区创建备份，再执行版本化迁移；迁移失败时保留原始数据并停止启动。
+- 设置格式需要升级时，Sanso-Chan 必须先在便携数据区创建备份，再执行版本化迁移；迁移失败时保留原始数据并停止启动。
 - 后续可以增加由用户主动触发的“检查更新”，但默认仍不联网，也不首发自更新程序。
 
 ### 性能验收
 
 - 性能以同一机器、同一源文件夹、查询条件、排序方式和缩略图尺寸下的 Everything 表现为主要对照，不在首个原型前设置脱离实测的激进绝对指标。
-- ERP 从发起查询到首屏可操作的时间不得超过 Everything 对照时间的 `1.5 倍 + 500ms`。
-- 系统已有缩略图缓存时，ERP 首屏缩略图完成时间不得超过 Everything 对照时间的约 1.5 倍。
+- Sanso-Chan 从发起查询到首屏可操作的时间不得超过 Everything 对照时间的 `1.5 倍 + 500ms`。
+- 系统已有缩略图缓存时，Sanso-Chan 首屏缩略图完成时间不得超过 Everything 对照时间的约 1.5 倍。
 - 系统没有缩略图缓存时，不约束全部缩略图生成时间，但后台加载不得阻塞选择、滚动或文件操作。
 - 普通点击、框选和快捷键反馈不得出现约 200ms 以上的明显迟滞。
-- 10 万条结果且未打开快速预览时，ERP 的内存占用上限为 1GB；缩略图缓存仍必须有固定上限，不能越用越多。
-- ERP 冷启动允许最多 4 秒；若启动流程同时需要启动 Everything，则 Everything 就绪时间单独统计。
+- 10 万条结果且未打开快速预览时，Sanso-Chan 的内存占用上限为 1GB；缩略图缓存仍必须有固定上限，不能越用越多。
+- Sanso-Chan 冷启动允许最多 4 秒；若启动流程同时需要启动 Everything，则 Everything 就绪时间单独统计。
 - 快速预览始终只解码一张图片，但不对超大图片或复杂 GIF 预设脱离文件内容的固定内存上限。
-- 首个可运行原型完成后，必须在基准机器上对 ERP 和 Everything 进行对照测量，并用实测结果替换或收紧上述暂定门槛。
+- 首个可运行原型完成后，必须在基准机器上对 Sanso-Chan 和 Everything 进行对照测量，并用实测结果替换或收紧上述暂定门槛。
 
 ## Testing Decisions
 
@@ -283,7 +283,7 @@ ERP 只依赖 Everything 提供索引，不维护第二套文件索引。它可�
 
 ## Out of Scope
 
-- 不维护 ERP 自己的文件索引，也不提供 Everything 不可用时的慢速递归扫描。
+- 不维护 Sanso-Chan 自己的文件索引，也不提供 Everything 不可用时的慢速递归扫描。
 - 不下载、安装或捆绑 Everything，不支持 Everything Lite、多个实例或非默认实例选择。
 - 不支持 macOS、Linux、移动端、多人协作或云同步。
 - 首版不处理视频、音频、文档、相机 RAW、PSD 或 SVG；未来的通用文件快速分拣方向不属于本规格。
@@ -300,6 +300,6 @@ ERP 只依赖 Everything 提供索引，不维护第二套文件索引。它可�
 ## Further Notes
 
 - GitHub 同类软件调研没有发现同时具备 Everything 递归索引、虚拟化缩略图网格、持续多选、多个目标文件夹、临时目标、安全回收站删除和纯便携发布的现成成品。最接近的 Fast Media Sorter 体积和功能范围明显更大；Everything 1.5 与 void Image Viewer 的组合仍然需要在两个程序之间切换。
-- 产品应始终使用领域词汇“源文件夹”“当前列表”“选中的图片”“当前图片”“目标文件夹”。不要把 ERP 解释为企业资源计划，也不要用“选择集”“焦点图片”或“固定目标”等替代词。
-- 性能门槛是首个原型前的暂定验收线，目的在于让 ERP 接近 Everything 的体感并允许图片界面带来的合理成本，而不是脱离真实机器追求不现实的绝对数字。
+- 产品应始终使用领域词汇“源文件夹”“当前列表”“选中的图片”“当前图片”“目标文件夹”。不要用“选择集”“焦点图片”或“固定目标”等替代词。
+- 性能门槛是首个原型前的暂定验收线，目的在于让 Sanso-Chan 接近 Everything 的体感并允许图片界面带来的合理成本，而不是脱离真实机器追求不现实的绝对数字。
 - 规格已综合此前全部产品讨论，并按本地 Issue 追踪规则标记为 `ready-for-agent`，可以直接用于后续拆分实现票据。
