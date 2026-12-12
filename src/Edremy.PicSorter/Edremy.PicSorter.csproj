@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Edremy.PicSorter</AssemblyName>
+    <RootNamespace>Edremy.PicSorter</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>edremy's Pic Sorter</Product>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WpfAnimatedGif" Version="2.0.2" />
+    <Content Include="../../native/everything/Everything64.dll" Link="Everything64.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../native/everything/LICENSE.txt" Link="licenses/Everything-SDK.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../native/licenses/*.txt" Link="licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

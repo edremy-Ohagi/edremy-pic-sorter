@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Edremy.PicSorter/Edremy.PicSorter.csproj" />
+  <Project Path="tests/Edremy.PicSorter.Tests/Edremy.PicSorter.Tests.csproj" />
+</Solution>
