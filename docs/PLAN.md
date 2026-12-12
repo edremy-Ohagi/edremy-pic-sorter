@@ -7,7 +7,7 @@
 - 产品：**edremy's Pic Sorter**；GitHub：`edremy-pic-sorter`；程序和命名空间：`Edremy.PicSorter`。ERP、Sanso-Chan 为历史名称。
 - Windows 个人图片整理工具：Everything 递归查询 → 网格批量挑选或预览逐张查看 → 移动归类或移入回收站。
 - C#、.NET 10、WPF、单进程、轻量 MVVM，一个应用和一个测试项目。围绕整理会话组织代码，隔离索引、图像、文件操作、持久化。
-- Windows 10 22H2 x64、Windows 11 x64 实测兼容；自包含便携目录和 ZIP。
+- 目标兼容 Windows 10 22H2 x64、Windows 11 x64；自包含便携目录和 ZIP。实际验收范围以 MANUAL-TESTS 为准，Windows 11 当前待验。
 - 不自建索引或扫描后备，不做图片编辑、OCR、视频、插件、云同步、网络目录。
 
 ## 环境集中存储
@@ -74,6 +74,7 @@
 - `docs/DEVELOPMENT.md`：环境、结构、构建/测试/打包/清理、陷阱。
 - `docs/HANDOFF.md`：进度、提交及未提交修改、验证、阻塞、下一步；每阶段更新，区分实现/验证/未验证。
 - `docs/MANUAL-TESTS.md`：集中记录延后的 computer use 和人工验收。
+- `CHANGELOG.md`、`docs/releases/`：产品变化及各次实际发布；`docs/TRANSFER.md`：换电脑、数据迁移和 Codex 新对话接手。
 
 ## 顺序及用户测试硬约束
 

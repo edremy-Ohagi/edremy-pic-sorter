@@ -2,11 +2,13 @@
 
 edremy's Pic Sorter 是一款供个人使用的 Windows 图片整理工具。它使用 Everything 的索引快速显示一个源文件夹及其子文件夹中的图片，并支持快速预览、多选、移动归类和移入回收站。
 
-当前已有 **0.1.0 本地试用构建**。本机 Windows 10 22H2 上的自动测试、跨盘/回收站及桌面主流程已通过；Windows 11、干净无运行时环境及完整 DPI 矩阵仍待验收，详见 [验收记录](docs/MANUAL-TESTS.md)。
+当前已发布 **[0.1.0 预发布试用版](https://github.com/edremy-Ohagi/edremy-pic-sorter/releases/tag/v0.1.0)**，提供便携 ZIP 和 SHA-256。本机 Windows 10 22H2 上的自动测试、跨盘/回收站及桌面主流程已通过；Windows 11、干净无运行时环境及完整 DPI 矩阵仍待验收，详见 [验收记录](docs/MANUAL-TESTS.md)。
 
 ## 开始使用
 
-构建后的入口是 .artifacts/publish/Edremy.PicSorter-win-x64/Edremy.PicSorter.exe；ZIP 位于 .artifacts/packages/Edremy.PicSorter-win-x64.zip。
+直接使用可从上述 Release 下载 `Edremy.PicSorter-win-x64.zip`，完整解压到可写目录后运行 `Edremy.PicSorter.exe`；不要下载 Source code 包代替可运行程序。
+
+自行构建后的入口是 .artifacts/publish/Edremy.PicSorter-win-x64/Edremy.PicSorter.exe；ZIP 和校验文件位于 .artifacts/packages/。
 
 先运行 Everything，再启动程序、选择一个本机源文件夹，点击“管理目标”配置分类目录。外部文件变化后按 F5 刷新；自身移动和回收立即更新列表。同名移动自动加序号，失败项保留；不会覆盖目标文件。
 

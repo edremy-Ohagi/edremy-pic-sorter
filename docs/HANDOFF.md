@@ -1,15 +1,15 @@
 # 开发交接
 
-更新时间：2026-12-13。接手阅读顺序：AGENTS → 本文件 → CONTEXT → PLAN → 当前 issue。产品变化见根目录 [CHANGELOG.md](../CHANGELOG.md)；下列应用实测仍为 2026-12-12 的记录，本次只核对状态和补文档。
+更新时间：2026-12-13。接手阅读顺序：AGENTS → 本文件 → CONTEXT → PLAN → 当前 issue。产品变化见根目录 [CHANGELOG.md](../CHANGELOG.md)，换电脑和 Codex 接手见 [TRANSFER](TRANSFER.md)。桌面主流程和性能于 2026-12-12 实测；2026-12-13 重跑自动测试、核验全新克隆与最终 ZIP 启动，并完成 GitHub 预发布。
 
 ## 当前交付
 
-完整确认方案已保存于 [PLAN.md](PLAN.md)，首版代码、项目内环境和构建/测试/发布脚本已实现，版本 0.1.0。使用入口和快捷键见 README，复现命令在 [DEVELOPMENT.md](DEVELOPMENT.md)，真实通过与待验情况在 [MANUAL-TESTS.md](MANUAL-TESTS.md)。
+完整确认方案已保存于 [PLAN.md](PLAN.md)，首版代码、项目内环境和构建/测试/发布脚本已实现，版本 0.1.0 已作为 [GitHub 预发布试用版](https://github.com/edremy-Ohagi/edremy-pic-sorter/releases/tag/v0.1.0) 交付。使用入口和快捷键见 README，复现命令在 [DEVELOPMENT.md](DEVELOPMENT.md)，真实通过与待验情况在 [MANUAL-TESTS.md](MANUAL-TESTS.md)。
 
 - 技术栈：C#/.NET 10/WPF；SDK 10.0.405 下载后通过官方 SHA-512 校验，位于 .artifacts/sdk/dotnet/。缓存、编译、发布、测试证据均集中于 .artifacts/，不改变全局环境配置。
 - 已实现：Everything 受限高级查询、递归/内部目标排除、十万条可见区域绘制网格、有界 Windows 缩略图缓存、多选与独立当前图片、GIF/单张预览、完整目标管理及数字绑定、移动/撤销/回收站、进行中记录与恢复、来源会话、单实例、便携设置/日志/诊断。
 - 便携入口：.artifacts/publish/Edremy.PicSorter-win-x64/Edremy.PicSorter.exe；ZIP：.artifacts/packages/Edremy.PicSorter-win-x64.zip。包含运行时、Everything SDK DLL 和第三方许可；不包含 Everything 程序、HEIF 组件、默认 data 或用户数据。
-- 最新完整自动测试：30/30，通过命令 scripts/test.ps1 -CrossVolume -Recycle；包含实际 C→D 往返及真实回收站文件内容核验。测试能力开关执行后恢复，普通测试不主动启用这两项。
+- 最新完整自动测试：2026-12-13 重跑 30/30，通过命令 scripts/test.ps1 -CrossVolume -Recycle；包含实际 C→D 往返及真实回收站文件内容核验。测试能力开关执行后恢复，普通测试不主动启用这两项。
 - Windows 10 22H2 开发机桌面验收：查询、选择/拖框、默认单张打开、GIF/缩放/平移、单张移动/回收、冲突与撤销、12 个以上目标编辑/排序/布局、重启偏好、来源转交、F5、恢复核对/重试/不确定禁用。
 - 独立生成的十万 PNG 查询 0.78 秒，F5 0.71 秒，全选连状态采集约 302 ms。短时浏览私有内存约 233–270 MiB、工作集约 286–324 MiB。详见验收记录，不以这些结果推断所有图片格式和长期压力都已通过。
 - 清理脚本已在隔离副本验证 WhatIf、默认清理、显式缓存/SDK 清理、保护 data、拒绝目录联接。普通清理保留 SDK、依赖缓存和 tests 证据。
@@ -31,19 +31,19 @@
 - Windows 11、干净 Windows 10/11 无运行时环境、多档 DPI、真实移动盘断开/不支持回收的硬件场景、权限限制环境、网络观察和较长时间真实大图压力尚未完成。
 - Everything 1.5 及不可用/Lite 的现场验收仍需环境。当前真实 IPC 结果仅代表本机正在运行的实例。
 - Everything 自动寻找/启动为任务 17；外部变化自动刷新为任务 18。当前使用手动启动 Everything 与 F5，自身操作即时更新列表。
-- 尚未为本次实现创建提交或推送代码，也没有发布 GitHub Release；不要把本地试用 ZIP 称为通过全部兼容验收的正式发布。
+- 0.1.0 已公开预发布；完整兼容矩阵仍未通过，不能据此改称稳定版。
 
 ## Git、发布与新对话接手
 
-2026-12-13 只读核对：本地分支 `main`，HEAD 为 `7474868`（旧文档提交），没有本地标签。`git ls-remote --heads --tags origin` 为空，GitHub API 确认远程仓库为空，Releases 和 tags 均为空。仓库更名和 origin 配置已经完成，但这不代表源码已上传。
+2026-12-13 已按用户要求完成 Git 提交/推送和预发布。远程为 `edremy-Ohagi/edremy-pic-sorter`，分支 `main`；实现与发布构建提交为 `e3fbff807d46d942ebfbabc67fa1a34c9e4dea3f`，已推送标签 `v0.1.0`。主分支后续文档提交补充发布结果，不移动发布标签；新环境用 `git log -1` 获取当前主分支提交。
 
-- 本次实现、脚本、交接/验收文档及新的 `.scratch/pic-sorter/` 多数仍未跟踪；旧 `.scratch/erp-image-routing/` 显示删除，属于名称迁移。不要把这些状态误判为已丢失实现或直接恢复旧规格。
-- 在**这个本地目录**开新对话，可按上述顺序接手；只克隆 GitHub 当前拿不到实现和交接资料。忽略的 `.artifacts/` 也不会随 Git 同步，开发环境按 DEVELOPMENT 重建。
+- 源码、脚本、文档、本地规格/issues 和原有仓库技能均已纳入 Git；旧 `.scratch/erp-image-routing/` 已迁至 `.scratch/pic-sorter/`，历史仍可在 Git 中查询。
+- [Release](https://github.com/edremy-Ohagi/edremy-pic-sorter/releases/tag/v0.1.0) 为已发布、非草稿的预发布试用版。资产为 ZIP（63,411,782 字节）和 `.sha256`；公开匿名下载及 SHA-256 均已核验。ZIP 校验值：`96586f53491150aa497985e89bb8344c84d0b89726703f7f4479b4c2783f3be8`。
+- 全新 GitHub 克隆已验证：在 `.artifacts/tests/transfer-d2f71449/checkout` 复用 SDK ZIP，bootstrap 重新核对官方 SHA-512 并解压到该克隆自己的 `.artifacts/`；依赖独立还原、构建零警告/零错误，普通测试 28 通过、2 默认跳过。它仍在原 Windows 10 开发机，不能算新系统兼容验收。
+- 同一隔离目录的 `application/` 从最终 ZIP 全新解压，computer use 确认无来源空白启动、默认排序和删除确认；已正常退出并断开自动化，未使用个人文件。
+- 新电脑只需克隆 Git 并按 TRANSFER/DEVELOPMENT 准备本地环境。`.artifacts/`、所有便携 `data/`、个人图片和 Codex/GitHub 凭据均不随 Git 同步；运行数据需用户另行私下迁移，旧绝对路径需核对。
 - 当前相关任务为 [16 — 发布自包含便携文件夹和 ZIP](../.scratch/pic-sorter/issues/16-publish-self-contained-portable-zip.md)；兼容性待验见任务 15 和 MANUAL-TESTS；延期任务为 17/18。
-- 下一步：先检查将纳入 Git 的文件，排除 `.artifacts/`、所有 `data/` 和凭据，再创建实现提交并推送；对外发布时明确本机已测与兼容性待验，准备版本标签、说明、ZIP 和 SHA-256。用户本次询问状态，没有新建远程提交或 Release。
-- 2026-12-13 已补独立 CHANGELOG，并在 README/AGENTS 建立后续维护入口。本次没有修改应用或重新执行应用测试。
-
-2026-12-13 后续阶段：用户已明确要求补齐缺项并在其他环境继续开发，现准备 Git 提交/上传与 `v0.1.0` 预发布。新增 [TRANSFER](TRANSFER.md)（含新对话提示词）及 [发布说明](releases/0.1.0.md)，打包自动生成 SHA-256；完整自动测试重跑 30/30 通过。新克隆验证和远程发布结果待本阶段完成后更新，不改变兼容性待验状态。
+- 下一步先在新环境试用并补兼容验收；不要重做已实现功能或重新精简确认范围。完成每阶段后更新交接、CHANGELOG 和相关 issue，提交/推送需要带到其他环境的内容。
 
 ## 安全与远程
 
